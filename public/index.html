@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>PALMS · Member directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">P</span><span>PALMS<span class="brand-small">MEMBER PORTAL</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-link active" href="#"><span class="nav-icon">▦</span> Member directory <span class="nav-indicator"></span></a>
+    <div class="sidebar-note"><span class="note-dot"></span><span>Chapter network<br><strong>Member management</strong></span></div>
+    <div class="sidebar-bottom"><div class="avatar avatar-small">PA</div><span><strong>PALMS Admin</strong><small>Directory access</small></span><span class="more">···</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <strong>Directory</strong></div><div class="top-actions"><span class="live"><i></i> <span id="db-status">Connecting to database</span></span><button class="icon-btn" title="Notifications">♧</button><div class="avatar">PA</div></div></header>
+    <div class="content">
+      <section class="page-heading"><div><div class="eyebrow">MEMBER MANAGEMENT <span>·</span> 2026 REPORT</div><h1>Member directory</h1><p class="subtitle">Find and manage your chapter community.</p></div><div class="heading-actions"><button class="btn btn-secondary" id="import-open"><span>↥</span> Import Excel</button><button class="btn btn-primary" id="add-open"><span>＋</span> Add member</button></div></section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-head"><span>Total members</span><span class="stat-icon lilac">♙</span></div><div class="stat-value" id="total-count">—</div><div class="stat-foot"><span class="accent-lilac">PALMS</span> across all chapters</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Chapters</span><span class="stat-icon mint">⌂</span></div><div class="stat-value" id="chapter-count">—</div><div class="stat-foot">Active chapter groups</div></article>
+        <article class="stat-card"><div class="stat-head"><span>RGO total</span><span class="stat-icon blue">↗</span></div><div class="stat-value" id="rgo-total">—</div><div class="stat-foot">Referrals given out</div></article>
+        <article class="stat-card"><div class="stat-head"><span>RRI total</span><span class="stat-icon peach">↙</span></div><div class="stat-value" id="rri-total">—</div><div class="stat-foot">Referrals received</div></article>
+      </section>
+      <section class="directory-card">
+        <div class="directory-title"><div><h2>All members</h2><p id="results-note">Loading the directory…</p></div><button class="btn btn-quiet" id="refresh"><span>↻</span> Refresh</button></div>
+        <div class="filters"><label class="searchbox"><span>⌕</span><input id="search" placeholder="Search by name…" autocomplete="off"><kbd>⌘ K</kbd></label><label class="filter-field"><span>Chapter</span><select id="chapter-filter"><option value="">All chapters</option></select><b>⌄</b></label><label class="filter-field compact"><span>RGO</span><select id="rgo-filter"><option value="">Any</option></select><b>⌄</b></label><label class="filter-field compact"><span>RRI</span><select id="rri-filter"><option value="">Any</option></select><b>⌄</b></label><button class="filter-reset" id="clear-filters" title="Clear filters">↺</button></div>
+        <div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>CHAPTER</th><th>RGO</th><th>RRI</th><th>1-2-1</th><th>TYFCB</th><th></th></tr></thead><tbody id="member-rows"><tr><td colspan="7" class="loading">Loading members…</td></tr></tbody></table></div>
+        <div class="table-footer"><span id="footer-count">—</span><span class="foot-right">Showing up to 500 members <span class="pager"><button disabled>‹</button><button class="page-current">1</button><button disabled>›</button></span></span></div>
+      </section>
+      <div class="page-footer"><span>PALMS Member Portal</span><span>Data synced from Excel report · Updated Dec 15, 2026</span></div>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="member-dialog" class="modal">
+    <form id="member-form"><div class="modal-top"><div><div class="eyebrow">NEW DIRECTORY RECORD</div><h2>Add a member</h2></div><button type="button" class="close-btn" data-close="member-dialog">×</button></div><p class="modal-copy">Add a member to the PALMS directory.</p><div class="form-grid"><label class="wide">Chapter<input name="chapter" required placeholder="e.g. BNI Amigos"></label><label>First name<input name="firstName" required></label><label>Last name<input name="lastName" required></label><label>RGO<input name="rgo" type="number" min="0" value="0"></label><label>RRI<input name="rri" type="number" min="0" value="0"></label><label>1-2-1<input name="oneToOne" type="number" min="0" value="0"></label><label>TYFCB<input name="tyfcb" type="number" min="0" value="0"></label></div><div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="member-dialog">Cancel</button><button class="btn btn-primary" type="submit">Add member</button></div></form>
+  </dialog>
+  <dialog id="import-dialog" class="modal">
+    <form id="import-form"><div class="modal-top"><div><div class="eyebrow">BULK UPDATE</div><h2>Import Excel workbook</h2></div><button type="button" class="close-btn" data-close="import-dialog">×</button></div><p class="modal-copy">Upload the PALMS `.xls` or `.xlsx` report. Existing members are updated by chapter and name; new ones are added.</p><label class="file-drop" for="workbook"><span class="upload-icon">↥</span><strong id="file-label">Choose an Excel workbook</strong><small>Excel 97–2003 or newer · up to 12 MB</small><input id="workbook" name="workbook" type="file" accept=".xls,.xlsx" required></label><div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="import-dialog">Cancel</button><button class="btn btn-primary" type="submit">Import members</button></div></form>
+  </dialog>
+  <dialog id="delete-dialog" class="modal modal-small"><div class="modal-top"><div><div class="eyebrow">REMOVE MEMBER</div><h2>Delete this member?</h2></div><button type="button" class="close-btn" data-close="delete-dialog">×</button></div><p class="modal-copy" id="delete-copy">This member will be removed from the directory.</p><div class="modal-actions"><button class="btn btn-secondary" data-close="delete-dialog">Cancel</button><button class="btn btn-danger" id="delete-confirm">Delete member</button></div></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

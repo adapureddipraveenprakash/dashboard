@@ -1,0 +1,18 @@
+{
+  "name": "palms-member-directory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Member directory for the PALMS Excel report",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "import": "node server.js --import"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0",
+    "multer": "^1.4.5-lts.1",
+    "xlsx": "^0.18.5"
+  }
+}
